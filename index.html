@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madamoiselle Lingerie | Boutique Online</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes (cursiva elegante como no cartão), Playfair Display e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome para ícones elegantes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0A',
+            cardblack: '#050505',
+            blush: {
+              50: '#FFF8FA',
+              100: '#FDEEF2',
+              200: '#FADADD',
+              300: '#F4A4B8',
+              400: '#E87A90',
+              500: '#D45672',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            script: ['Great Vibes', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos personalizados complementares para textura aquarela e rolagem suave */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #000000;
+      color: #141414;
+    }
+
+    /* Efeito de brilho aquarela suave inspirado no cartão preto */
+    .watercolor-glow {
+      background: radial-gradient(circle at 80% 50%, rgba(244, 164, 184, 0.22) 0%, rgba(167, 216, 222, 0.12) 35%, rgba(251, 211, 162, 0.1) 55%, rgba(10, 10, 10, 0) 75%);
+    }
+
+    /* Barra de rolagem discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #aa5a75;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E87A90;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0A0A0A;
+    }
+
+    /* Animação do toast */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blush-300 selection:text-obsidian">
+
+  <!-- BARRA DE MODO EDIÇÃO (Oculta por padrão, ativada com "governador@1") -->
+  <div id="admin-toolbar" class="hidden sticky top-0 z-50 bg-obsidian text-white border-b-2 border-blush-400 shadow-xl px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-3 w-3 rounded-full bg-blush-400 animate-ping"></span>
+        <span class="text-xs sm:text-sm font-semibold tracking-wide text-blush-200 uppercase">
+          <i class="fa-solid fa-wand-magic-sparkles mr-1.5 text-blush-400"></i>Modo Edição Ativo (Sincronizado ao Vivo)
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openStoreSettingsModal()" class="px-3 py-1.5 rounded-full bg-blush-400 hover:bg-blush-300 text-obsidian font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-sliders"></i> Editar Loja, Banner & WhatsApp
+        </button>
+        <button onclick="openProductModal()" class="px-3 py-1.5 rounded-full bg-white hover:bg-blush-100 text-obsidian font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-plus"></i> Nova Peça
+        </button>
+        <button onclick="exitAdminMode()" class="px-3 py-1.5 rounded-full bg-neutral-800 hover:bg-neutral-700 text-blush-200 font-medium text-xs transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR DE AVISOS (Preto profundo com texto rosa pastel) -->
+  <div class="bg-obsidian text-blush-200 text-center py-2 px-4 text-[11px] sm:text-xs font-medium tracking-widest uppercase border-b border-blush-400/20">
+    <span id="store-announcement">✨ FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 250 • PARCELE EM ATÉ 3X SEM JUROS ✨</span>
+  </div>
+
+  <!-- CABEÇALHO PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-blush-200/70 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 pt-3 pb-4">
+      <!-- Linha Superior: Logo e Sacola -->
+      <div class="flex items-center justify-between gap-4">
+        <!-- Espaçador esquerdo para centralizar logo no desktop -->
+        <div class="hidden sm:flex items-center gap-2 text-xs text-neutral-500 w-32">
+          <span class="inline-block w-2 h-2 rounded-full bg-blush-400"></span>
+          <span>Boutique Exclusiva</span>
+        </div>
+
+        <!-- Identidade Visual / Logo inspirado no cartão -->
+        <a href="#" class="flex items-center gap-2.5 group mx-auto sm:mx-0">
+          <!-- Mini emblema preto com Torre Eiffel aquarela -->
+          <div class="w-11 h-11 rounded-2xl bg-obsidian flex items-center justify-center shadow-md border border-blush-300/40 overflow-hidden relative shrink-0 group-hover:scale-105 transition">
+            <img id="header-logo-img" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+            <!-- SVG Torre Eiffel Aquarela estilizada fiel ao cartão -->
+            <svg id="header-logo-svg" viewBox="0 0 64 64" class="w-8 h-8">
+              <defs>
+                <linearGradient id="eiffelWatercolor" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F4A4B8" />
+                  <stop offset="35%" stop-color="#FBD3A2" />
+                  <stop offset="70%" stop-color="#A8E6CF" />
+                  <stop offset="100%" stop-color="#89CFF0" />
+                </linearGradient>
+              </defs>
+              <path d="M32 6 L33.5 18 L36 32 L44 54 L38 54 L34.5 43 L29.5 43 L26 54 L20 54 L28 32 L30.5 18 Z" fill="url(#eiffelWatercolor)" />
+              <path d="M27 33 H37 M25 41 H39 M29 22 H35" stroke="#0A0A0A" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="24" cy="53" r="3" fill="#F4A4B8" opacity="0.6" />
+              <circle cx="41" cy="52" r="3.5" fill="#89CFF0" opacity="0.5" />
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span id="header-store-name" class="font-script text-3xl sm:text-4xl text-obsidian tracking-normal">Madamoiselle</span>
+            <span class="text-[10px] font-semibold tracking-[0.28em] text-blush-500 uppercase -mt-1 pl-1">Lingerie Boutique</span>
+          </div>
+        </a>
+
+        <!-- Botão da Sacola / Carrinho -->
+        <div class="flex items-center justify-end sm:w-32">
+          <button onclick="toggleCartDrawer(true)" aria-label="Abrir sacola de compras" class="relative p-3 rounded-2xl bg-blush-50 hover:bg-blush-100 border border-blush-300/60 text-obsidian transition shadow-sm cursor-pointer group">
+            <i class="fa-solid fa-bag-shopping text-lg text-obsidian group-hover:text-blush-500 transition"></i>
+            <span id="cart-badge" class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-obsidian text-blush-300 border border-blush-400 text-[11px] font-bold flex items-center justify-center shadow">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Pesquisa (Também ativa o modo edição com "governador@1") -->
+      <div class="mt-3 max-w-2xl mx-auto">
+        <form onsubmit="handleSearchSubmit(event)" class="relative flex items-center">
+          <input
+            id="search-input"
+            type="text"
+            oninput="handleLiveSearch(this.value)"
+            placeholder="Buscar conjuntos, bodies, rendas..."
+            class="w-full pl-5 pr-12 py-2.5 rounded-full bg-blush-50/80 border border-blush-200 focus:border-obsidian focus:bg-white focus:outline-none text-sm text-obsidian placeholder-neutral-400 transition"
+          />
+          <button
+            type="submit"
+            title="Pesquisar"
+            class="absolute right-1.5 w-9 h-9 rounded-full bg-obsidian hover:bg-blush-500 text-blush-300 hover:text-white flex items-center justify-center transition shadow-sm cursor-pointer"
+          >
+            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- BANNER HERO: CARTÃO PRETO & ROSA MADAMOISELLE LINGERIE -->
+    <section class="mb-8 sm:mb-10">
+      <div id="hero-card" class="relative rounded-3xl bg-cardblack text-white overflow-hidden shadow-2xl border border-blush-400/30 min-h-[260px] sm:min-h-[320px] flex items-center">
+        <!-- Imagem personalizada de fundo (se configurada no Modo Edição) -->
+        <img id="hero-bg-image" src="" alt="Banner Madamoiselle Lingerie" class="hidden absolute inset-0 w-full h-full object-cover opacity-85" />
+
+        <!-- Efeitos de luz aquarela no fundo preto -->
+        <div class="absolute inset-0 watercolor-glow pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-blush-400/10 blur-3xl pointer-events-none"></div>
+
+        <!-- Conteúdo do Cartão Preto -->
+        <div class="relative z-10 w-full px-6 py-8 sm:px-12 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <!-- Coluna Esquerda: Identidade Cursiva e Chamada -->
+          <div class="text-center md:text-left max-w-xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-blush-300/30 text-blush-300 text-[10px] sm:text-xs font-semibold tracking-widest uppercase mb-3">
+              Coleção Exclusiva
+            </span>
+
+            <!-- Logo Cursivo idêntico ao cartão enviado -->
+            <div class="mb-2">
+              <h1 id="hero-brand-title" class="font-script text-5xl sm:text-6xl md:text-7xl text-blush-200 drop-shadow-[0_2px_12px_rgba(244,164,184,0.35)] leading-none">
+                Madamoiselle
+              </h1>
+              <p class="text-xs sm:text-sm tracking-[0.35em] text-blush-300/90 uppercase font-light mt-1 md:pl-2">
+                Lingerie
+              </p>
+            </div>
+
+            <p id="hero-subtitle" class="text-sm sm:text-base text-neutral-300 font-light mt-3 mb-6 leading-relaxed">
+             Emoção a flor da pele!
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <a href="#catalogo" class="px-6 py-3 rounded-full bg-blush-300 hover:bg-blush-200 text-obsidian font-bold text-xs sm:text-sm tracking-wider uppercase transition shadow-lg shadow-blush-400/20 inline-flex items-center gap-2">
+                VER PEÇAS <i class="fa-solid fa-arrow-down text-xs"></i>
+              </a>
+              <button onclick="openStoreSettingsModal()" class="admin-only hidden px-4 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs font-semibold transition cursor-pointer">
+                <i class="fa-solid fa-image mr-1"></i> Alterar Cartão / Banner
+              </button>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Ilustração Artística da Torre Eiffel em Aquarela (fiel ao cartão) -->
+          <div class="relative flex items-center justify-center shrink-0">
+            <div class="relative w-40 h-44 sm:w-52 sm:h-56 flex items-center justify-center">
+              <!-- Respingos de aquarela atrás da torre -->
+              <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-blush-400/30 via-amber-200/20 to-sky-300/30 blur-xl"></div>
+              <svg viewBox="0 0 200 240" class="w-full h-full drop-shadow-[0_0_20px_rgba(244,164,184,0.3)]">
+                <defs>
+                  <linearGradient id="towerArt" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#E87A90" />
+                    <stop offset="28%" stop-color="#F4A4B8" />
+                    <stop offset="52%" stop-color="#FDE293" />
+                    <stop offset="76%" stop-color="#A8E6CF" />
+                    <stop offset="100%" stop-color="#89CFF0" />
+                  </linearGradient>
+                  <radialGradient id="splashPink" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F4A4B8" stop-opacity="0.85" />
+                    <stop offset="100%" stop-color="#F4A4B8" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="splashBlue" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#89CFF0" stop-opacity="0.75" />
+                    <stop offset="100%" stop-color="#89CFF0" stop-opacity="0" />
+                  </radialGradient>
+                  <radialGradient id="splashGold" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FBD3A2" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#FBD3A2" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Manchas aquarela artísticas na base -->
+                <circle cx="65" cy="205" r="26" fill="url(#splashPink)" />
+                <circle cx="135" cy="202" r="28" fill="url(#splashBlue)" />
+                <circle cx="102" cy="195" r="24" fill="url(#splashGold)" />
+                <circle cx="48" cy="212" r="8" fill="#F4A4B8" opacity="0.55" />
+                <circle cx="154" cy="210" r="10" fill="#A8E6CF" opacity="0.55" />
+                <circle cx="122" cy="155" r="14" fill="url(#splashPink)" />
+                <circle cx="82" cy="130" r="12" fill="url(#splashBlue)" />
+
+                <!-- Antena e topo -->
+                <line x1="100" y1="12" x2="100" y2="34" stroke="url(#towerArt)" stroke-width="3" stroke-linecap="round" />
+                <rect x="94" y="34" width="12" height="5" rx="2" fill="url(#towerArt)" />
+
+                <!-- Corpo principal da Torre Eiffel -->
+                <path d="M96 39 L104 39 L110 95 L122 145 L146 210 L126 210 C120 185 110 172 100 172 C90 172 80 185 74 210 L54 210 L78 145 L90 95 Z" fill="url(#towerArt)" />
+
+                <!-- Vazados internos e treliças em preto para contraste -->
+                <polygon points="100,52 96,90 104,90" fill="#050505" />
+                <polygon points="100,103 91,138 109,138" fill="#050505" />
+                <!-- Plataformas horizontais -->
+                <rect x="86" y="93" width="28" height="5" rx="2" fill="#FADADD" />
+                <rect x="74" y="142" width="52" height="6" rx="2" fill="#FADADD" />
+
+                <!-- Detalhes de treliça cruzada -->
+                <path d="M92 98 L108 138 M108 98 L92 138 M80 148 L120 172 M120 148 L80 172" stroke="#050505" stroke-width="2" opacity="0.7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CABEÇALHO DO CATÁLOGO E FILTROS -->
+    <section id="catalogo" class="scroll-mt-28">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian">Nossas Peças</h2>
+          <p class="text-xs sm:text-sm text-neutral-500 mt-0.5">Escolha suas peças favoritas e finalize seu pedido direto pelo WhatsApp</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="products-count" class="text-xs font-medium text-neutral-500 bg-white px-3.5 py-1.5 rounded-full border border-blush-200">
+            0 peças
+          </span>
+          <button onclick="openProductModal()" class="admin-only hidden px-4 py-2 rounded-full bg-obsidian hover:bg-blush-500 text-blush-200 hover:text-white text-xs font-semibold transition shadow cursor-pointer">
+            <i class="fa-solid fa-plus mr-1"></i> Adicionar Peça
+          </button>
+        </div>
+      </div>
+
+      <!-- Abas de Categorias -->
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+
+      <!-- Estado de Carregamento -->
+      <div id="loading-state" class="py-16 text-center">
+        <div class="inline-block w-10 h-10 border-4 border-blush-200 border-t-obsidian rounded-full animate-spin mb-3"></div>
+        <p class="text-sm text-neutral-500">Carregando coleção Madamoiselle...</p>
+      </div>
+
+      <!-- Grade de Produtos -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards de produtos renderizados via JS -->
+      </div>
+
+      <!-- Estado Vazio -->
+      <div id="empty-state" class="hidden py-16 text-center bg-white rounded-3xl border border-blush-200 p-6">
+        <i class="fa-regular fa-heart text-4xl text-blush-300 mb-3"></i>
+        <h3 class="font-serif text-lg font-semibold text-obsidian">Nenhuma peça encontrada</h3>
+        <p class="text-sm text-neutral-500 mt-1">Tente buscar por outro termo ou selecione outra categoria.</p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-obsidian text-blush-200 text-xs font-semibold hover:bg-blush-500 hover:text-white transition cursor-pointer">
+          Ver todas as peças
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ ELEGANTE -->
+  <footer class="bg-obsidian text-neutral-300 border-t border-blush-400/25 mt-16">
+    <div class="max-w-6xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <span class="font-script text-4xl text-blush-200">Madamoiselle</span>
+        <p class="text-[11px] uppercase tracking-[0.28em] text-blush-400 -mt-1">Lingerie Boutique</p>
+        <p class="text-xs text-neutral-400 mt-2 max-w-sm">
+          Elegância, sensualidade e conforto em cada peça. Atendimento personalizado via WhatsApp.
+        </p>
+      </div>
+      <div class="flex flex-col items-center sm:items-end gap-2 text-xs text-neutral-400">
+        <a id="footer-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white/10 hover:bg-blush-400 hover:text-obsidian text-blush-200 font-medium transition flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp text-base"></i> Falar com a Loja
+        </a>
+        <p class="mt-2 text-[11px] text-neutral-500">© 2026 Madamoiselle Lingerie. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER LATERAL DA SACOLA E CHECKOUT WHATSAPP -->
+  <div id="cart-drawer-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Topo do Drawer -->
+    <div class="bg-obsidian text-white px-5 py-4 flex items-center justify-between border-b border-blush-400/30">
+      <div class="flex items-center gap-2.5">
+        <i class="fa-solid fa-bag-shopping text-blush-300 text-lg"></i>
+        <div>
+          <h3 class="font-serif text-lg font-semibold leading-tight">Sua Sacola</h3>
+          <p id="drawer-items-subtitle" class="text-[11px] text-blush-200">0 itens selecionados</p>
+        </div>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-blush-400 hover:text-obsidian flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Corpo Rolável: Lista de Itens + Formulário de Entrega -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+      <!-- Lista de Produtos no Carrinho -->
+      <div id="cart-items-list" class="space-y-3">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <!-- Formulário de Dados do Cliente para WhatsApp -->
+      <div id="checkout-form-container" class="hidden bg-blush-50/90 rounded-2xl p-4 border border-blush-200 space-y-3.5">
+        <div class="flex items-center gap-2 border-b border-blush-200 pb-2">
+          <i class="fa-brands fa-whatsapp text-green-600 text-lg"></i>
+          <h4 class="font-serif font-semibold text-obsidian text-base">Dados para Entrega e Pedido</h4>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">Seu Nome Completo *</label>
+          <input id="customer-name" type="text" placeholder="Ex: Maria Clara Silva" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">Endereço Completo (Rua, Nº, Bairro, Cidade) *</label>
+          <textarea id="customer-address" rows="2" placeholder="Ex: Rua das Flores, 123, Centro - Divinópolis/MG" class="w-full px-3.5 py-2 rounded-xl bg-white border border-blush-200 focus:border-obsidian focus:outline-none text-sm resize-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-obsidian mb-1">Forma de Pagamento *</label>
+            <select id="customer-payment" class="w-full px-3 py-2.5 rounded-xl bg-white border border-blush-200 focus:border-obsidian focus:outline-none text-sm">
+              <option value="Pix">Pix</option>
+              <option value="Cartão de Crédito">Cartão de Crédito</option>
+              <option value="Cartão de Débito">Cartão de Débito</option>
+              <option value="Dinheiro na Entrega">Dinheiro na Entrega</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-obsidian mb-1">Observações (Opcional)</label>
+            <input id="customer-notes" type="text" placeholder="Ex: Ponto de referência..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rodapé Fixo do Drawer com Total e Botão Finalizar -->
+    <div id="cart-footer" class="hidden border-t border-blush-200 bg-white p-5 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-neutral-500">Total a pagar:</span>
+        <span id="cart-total-price" class="font-serif text-2xl font-bold text-obsidian">R$ 0,00</span>
+      </div>
+      <button onclick="finalizeWhatsAppOrder()" class="w-full py-3.5 px-5 rounded-full bg-obsidian hover:bg-neutral-800 text-blush-200 font-bold text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer">
+        <i class="fa-brands fa-whatsapp text-xl text-green-400"></i>
+        <span>FINALIZAR COMPRA NO WHATSAPP</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL DE EDIÇÃO / ADIÇÃO DE PRODUTO (Modo Edição) -->
+  <div id="product-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-blush-200 max-h-[92vh] flex flex-col">
+      <div class="bg-obsidian text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="product-modal-title" class="font-serif text-lg font-semibold text-blush-200">Adicionar Nova Peça</h3>
+        <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-blush-400 hover:text-obsidian flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveProductForm(event)" class="p-6 overflow-y-auto space-y-4">
+        <input type="hidden" id="edit-product-id" />
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">Nome da Peça *</label>
+          <input id="edit-product-name" type="text" required placeholder="Ex: Conjunto Renda Francesa Noir" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-obsidian mb-1">Preço (R$) *</label>
+            <input id="edit-product-price" type="number" step="0.01" min="0" required placeholder="129.90" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-obsidian mb-1">Categoria *</label>
+            <select id="edit-product-category" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm">
+              <option value="Conjuntos">Conjuntos</option>
+              <option value="Bodies">Bodies</option>
+              <option value="Sutiãs">Sutiãs</option>
+              <option value="Calcinhas">Calcinhas</option>
+              <option value="Camisolas">Camisolas</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">Tamanhos Disponíveis (separados por vírgula)</label>
+          <input id="edit-product-sizes" type="text" value="P, M, G, GG" placeholder="P, M, G, GG" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">URL da Foto do Produto *</label>
+          <input id="edit-product-image" type="url" required placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+          <p class="text-[11px] text-neutral-400 mt-1">Cole o link direto da imagem da peça.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">Descrição Curta</label>
+          <textarea id="edit-product-desc" rows="2" placeholder="Detalhes da renda, bojo, conforto..." class="w-full px-3.5 py-2 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-semibold transition cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-obsidian hover:bg-blush-500 text-blush-200 hover:text-white text-xs font-bold transition shadow cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Salvar no Firebase
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIGURAÇÕES GERAIS DA LOJA (Modo Edição) -->
+  <div id="settings-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-blush-200 max-h-[92vh] flex flex-col">
+      <div class="bg-obsidian text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-serif text-lg font-semibold text-blush-200">Configurações da Loja (Global)</h3>
+        <button onclick="closeStoreSettingsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-blush-400 hover:text-obsidian flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveStoreSettingsForm(event)" class="p-6 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">WhatsApp da Loja (com DDD, apenas números) *</label>
+          <input id="setting-whatsapp" type="text" required placeholder="5537999999999" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+          <p class="text-[11px] text-neutral-400 mt-1">Ex: 5537999999999 (55 + DDD + Número). Os pedidos irão para este número.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">Texto da Barra Superior de Avisos</label>
+          <input id="setting-announcement" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">Título Principal do Banner / Cartão</label>
+          <input id="setting-hero-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">Subtítulo do Banner / Cartão</label>
+          <textarea id="setting-hero-subtitle" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-obsidian mb-1">URL da Imagem do Cartão / Banner (Opcional)</label>
+          <input id="setting-hero-image" type="url" placeholder="Deixe vazio para usar o cartão preto com Torre Eiffel" class="w-full px-3.5 py-2.5 rounded-xl border border-blush-200 focus:border-obsidian focus:outline-none text-sm" />
+          <p class="text-[11px] text-neutral-400 mt-1">Se quiser usar uma foto própria no fundo do cartão preto, cole o link aqui.</p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeStoreSettingsModal()" class="px-4 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-semibold transition cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-obsidian hover:bg-blush-500 text-blush-200 hover:text-white text-xs font-bold transition shadow cursor-pointer">
+            <i class="fa-solid fa-check mr-1.5"></i>Salvar Alterações para Todos
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO (Substitui confirm()) -->
+  <div id="delete-confirm-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-blush-200">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3 text-xl">
+        <i class="fa-solid fa-trash-can"></i>
+      </div>
+      <h4 class="font-serif text-lg font-bold text-obsidian">Excluir esta peça?</h4>
+      <p class="text-xs text-neutral-500 mt-1 mb-5">Esta ação removerá o produto imediatamente para todos os clientes.</p>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-semibold cursor-pointer">
+          Cancelar
+        </button>
+        <button id="confirm-delete-btn" class="px-5 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer">
+          Sim, Excluir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE NOTIFICAÇÕES (TOASTS) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- FIREBASE REALTIME DATABASE & LÓGICA COMPLETA DA LOJA -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      set,
+      push,
+      update,
+      remove,
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // Configuração oficial do Firebase fornecida pelo usuário
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLZ-lOJ9V750N_hFPEFBWEwd0xXVzGKSs",
+      authDomain: "nord-dba5d.firebaseapp.com",
+      databaseURL: "https://nord-dba5d-default-rtdb.firebaseio.com",
+      projectId: "nord-dba5d",
+      storageBucket: "nord-dba5d.firebasestorage.app",
+      messagingSenderId: "473231525493",
+      appId: "1:473231525493:web:2def50deed039d6eea5a3c",
+    };
+
+    // Inicializa Firebase e Realtime Database
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Referências no banco de dados (namespace exclusivo da Madamoiselle Lingerie)
+    const storeRef = ref(db, "madamoiselle_lingerie");
+    const settingsRef = ref(db, "madamoiselle_lingerie/settings");
+    const productsRef = ref(db, "madamoiselle_lingerie/products");
+
+    // Estado global da aplicação
+    let storeSettings = {
+      whatsapp: "5537999999999",
+      announcement: "✨ FRETE GRÁTIS EM COMPRAS ACIMA DE R$ 250 • PARCELE EM ATÉ 3X SEM JUROS ✨",
+      heroTitle: "Madamoiselle",
+      heroSubtitle: "Sinta-se única em cada detalhe. Rendas delicadas, conforto absoluto e modelagem pensada para realçar sua beleza natural.",
+      heroImage: "",
+    };
+
+    let productsList = [];
+    let selectedCategory = "Todos";
+    let searchQuery = "";
+    let isAdminMode = false;
+    let cart = JSON.parse(localStorage.getItem("madamoiselle_cart") || "[]");
+    let selectedSizesMap = {}; // Guarda tamanho selecionado por card
+
+    const CATEGORIES = ["Todos", "Conjuntos", "Bodies", "Sutiãs", "Calcinhas", "Camisolas"];
+
+    // Catálogo inicial padrão caso o banco esteja vazio na primeira execução
+    const DEFAULT_PRODUCTS = {
+      prod_1: {
+        name: "Conjunto Renda Noir Paris",
+        price: 139.90,
+        category: "Conjuntos",
+        sizes: ["P", "M", "G", "GG"],
+        image: "https://images.unsplash.com/photo-1616530940355-351fabd9524b?auto=format&fit=crop&w=800&q=80",
+        description: "Sutiã com aro e renda chantilly preta com detalhes em rosa blush e calcinha fio duplo.",
+      },
+      prod_2: {
+        name: "Body Aquarela Rosé",
+        price: 159.90,
+        category: "Bodies",
+        sizes: ["P", "M", "G"],
+        image: "https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=800&q=80",
+        description: "Body sensual em tule transparente e renda floral delicada com fecho ajustável.",
+      },
+      prod_3: {
+        name: "Camisola Cetim Blush",
+        price: 119.90,
+        category: "Camisolas",
+        sizes: ["P", "M", "G", "GG"],
+        image: "https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=800&q=80",
+        description: "Toque macio de seda acetinada rosa pastel com alças reguláveis e acabamento em renda.",
+      },
+      prod_4: {
+        name: "Sutiã Strappy Velvet",
+        price: 89.90,
+        category: "Sutiãs",
+        sizes: ["P", "M", "G"],
+        image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80",
+        description: "Design moderno com tiras delicadas no decote e sustentação perfeita para o dia e noite.",
+      },
+    };
+
+    // Escuta em tempo real as configurações da loja no Firebase
+    onValue(settingsRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        storeSettings = { ...storeSettings, ...data };
+      } else {
+        // Popula configurações iniciais no Firebase
+        set(settingsRef, storeSettings);
+      }
+      applyStoreSettingsToUI();
+    });
+
+    // Escuta em tempo real os produtos no Firebase
+    onValue(productsRef, (snapshot) => {
+      const data = snapshot.val();
+      document.getElementById("loading-state").classList.add("hidden");
+
+      if (data) {
+        productsList = Object.entries(data).map(([id, item]) => ({
+          id,
+          ...item,
+          sizes: Array.isArray(item.sizes)
+            ? item.sizes
+            : typeof item.sizes === "string"
+            ? item.sizes.split(",").map((s) => s.trim()).filter(Boolean)
+            : ["P", "M", "G"],
+        }));
+      } else {
+        // Se for a primeira vez e o nó estiver vazio, inicializa com as peças padrão
+        set(productsRef, DEFAULT_PRODUCTS);
+        return;
+      }
+
+      renderCategories();
+      renderProducts();
+    });
+
+    // Atualiza interface com as configurações vindas do Firebase
+    function applyStoreSettingsToUI() {
+      document.getElementById("store-announcement").textContent = storeSettings.announcement;
+      document.getElementById("hero-brand-title").textContent = storeSettings.heroTitle || "Madamoiselle";
+      document.getElementById("hero-subtitle").textContent = storeSettings.heroSubtitle || "";
+
+      const heroImg = document.getElementById("hero-bg-image");
+      if (storeSettings.heroImage && storeSettings.heroImage.trim() !== "") {
+        heroImg.src = storeSettings.heroImage;
+        heroImg.classList.remove("hidden");
+      } else {
+        heroImg.classList.add("hidden");
+      }
+
+      const cleanPhone = (storeSettings.whatsapp || "").replace(/\D/g, "");
+      const footerLink = document.getElementById("footer-whatsapp-link");
+      footerLink.href = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent("Olá! Vim pelo site da Madamoiselle Lingerie e gostaria de tirar uma dúvida.")}`;
+    }
+
+    // Renderiza botões de filtro de categoria
+    function renderCategories() {
+      const container = document.getElementById("category-filters");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = selectedCategory === cat;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
+              isActive
+                ? "bg-obsidian text-blush-200 shadow-md border border-blush-400/40"
+                : "bg-white text-neutral-600 hover:bg-blush-100 hover:text-obsidian border border-blush-200"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Renderiza a grade de produtos
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const emptyState = document.getElementById("empty-state");
+      const countBadge = document.getElementById("products-count");
+
+      const filtered = productsList.filter((p) => {
+        const matchesCategory = selectedCategory === "Todos" || p.category === selectedCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesSearch =
+          !q ||
+          (p.name && p.name.toLowerCase().includes(q)) ||
+          (p.category && p.category.toLowerCase().includes(q)) ||
+          (p.description && p.description.toLowerCase().includes(q));
+        return matchesCategory && matchesSearch;
+      });
+
+      countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? "peça" : "peças"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered
+        .map((product) => {
+          const sizes = product.sizes && product.sizes.length ? product.sizes : ["P", "M", "G"];
+          if (!selectedSizesMap[product.id] || !sizes.includes(selectedSizesMap[product.id])) {
+            selectedSizesMap[product.id] = sizes[0];
+          }
+          const currentSize = selectedSizesMap[product.id];
+          const formattedPrice = Number(product.price || 0).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          });
+
+          return `
+            <article class="group bg-white rounded-3xl overflow-hidden border border-blush-200/80 shadow-sm hover:shadow-xl hover:border-blush-300 transition-all duration-300 flex flex-col">
+              <!-- Imagem da Peça -->
+              <div class="relative aspect-[4/5] bg-blush-50 overflow-hidden">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  onerror="this.src='https://placehold.co/600x750/0A0A0A/F4A4B8?text=Madamoiselle+Lingerie'"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-xs text-blush-200 text-[11px] font-medium tracking-wide">
+                  ${product.category}
+                </span>
+
+                <!-- Controles Rápidos do Modo Edição -->
+                ${
+                  isAdminMode
+                    ? `
+                  <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+                    <button
+                      onclick="openProductModal('${product.id}')"
+                      title="Editar peça"
+                      class="w-9 h-9 rounded-full bg-obsidian text-blush-300 hover:bg-blush-400 hover:text-obsidian shadow-lg flex items-center justify-center transition cursor-pointer"
+                    >
+                      <i class="fa-solid fa-pen text-xs"></i>
+                    </button>
+                    <button
+                      onclick="promptDeleteProduct('${product.id}')"
+                      title="Excluir peça"
+                      class="w-9 h-9 rounded-full bg-red-600 text-white hover:bg-red-700 shadow-lg flex items-center justify-center transition cursor-pointer"
+                    >
+                      <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                  </div>
+                `
+                    : ""
+                }
+              </div>
+
+              <!-- Informações da Peça -->
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 class="font-serif text-lg font-semibold text-obsidian leading-snug">${product.name}</h3>
+                  <p class="text-xs text-neutral-500 mt-1 line-clamp-2">${product.description || "Peça exclusiva Madamoiselle Lingerie."}</p>
+
+                  <!-- Seletor de Tamanho -->
+                  <div class="mt-4">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-1.5">Tamanho:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${sizes
+                        .map(
+                          (sz) => `
+                        <button
+                          type="button"
+                          onclick="selectProductSize('${product.id}', '${sz}')"
+                          class="min-w-[34px] h-8 px-2.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+                            currentSize === sz
+                              ? "bg-obsidian text-blush-200 border border-obsidian shadow-xs"
+                              : "bg-blush-50 text-neutral-700 border border-blush-200 hover:border-blush-400"
+                          }"
+                        >
+                          ${sz}
+                        </button>
+                      `
+                        )
+                        .join("")}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preço e Botão Comprar -->
+                <div class="mt-5 pt-4 border-t border-blush-100 flex items-center justify-between gap-3">
+                  <div>
+                    <span class="block text-[10px] uppercase tracking-wider text-neutral-400">Valor</span>
+                    <span class="font-serif text-xl font-bold text-obsidian">${formattedPrice}</span>
+                  </div>
+                  <button
+                    onclick="addToCart('${product.id}')"
+                    class="px-4 py-2.5 rounded-full bg-obsidian hover:bg-blush-500 text-blush-200 hover:text-white text-xs font-bold tracking-wide transition shadow-sm flex items-center gap-2 cursor-pointer"
+                  >
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Adicionar</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Funções expostas globalmente para os eventos HTML
+    window.selectCategory = (cat) => {
+      selectedCategory = cat;
+      renderCategories();
+      renderProducts();
+    };
+
+    window.selectProductSize = (productId, size) => {
+      selectedSizesMap[productId] = size;
+      renderProducts();
+    };
+
+    window.resetFilters = () => {
+      selectedCategory = "Todos";
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      renderCategories();
+      renderProducts();
+    };
+
+    // Pesquisa ao vivo e ativação do Modo Edição Secreto ("governador@1")
+    window.handleLiveSearch = (val) => {
+      if (val.trim() === "governador@1") return; // Aguarda clique na lupa ou Enter para ativar
+      searchQuery = val;
+      renderProducts();
+    };
+
+    window.handleSearchSubmit = (e) => {
+      e.preventDefault();
+      const input = document.getElementById("search-input");
+      const val = input.value.trim();
+
+      if (val === "governador@1") {
+        activateAdminMode();
+        input.value = "";
+        searchQuery = "";
+        renderProducts();
+        return;
+      }
+
+      searchQuery = val;
+      renderProducts();
+    };
+
+    function activateAdminMode() {
+      isAdminMode = true;
+      document.getElementById("admin-toolbar").classList.remove("hidden");
+      document.querySelectorAll(".admin-only").forEach((el) => el.classList.remove("hidden"));
+      renderProducts();
+      showToast("Modo Edição ativado! Alterações são salvas para todos.", "success");
+    }
+
+    window.exitAdminMode = () => {
+      isAdminMode = false;
+      document.getElementById("admin-toolbar").classList.add("hidden");
+      document.querySelectorAll(".admin-only").forEach((el) => el.classList.add("hidden"));
+      renderProducts();
+      showToast("Você saiu do Modo Edição.", "info");
+    };
+
+    // ================= CARRINHO & CHECKOUT WHATSAPP =================
+
+    window.addToCart = (productId) => {
+      const product = productsList.find((p) => p.id === productId);
+      if (!product) return;
+
+      const size = selectedSizesMap[productId] || (product.sizes && product.sizes[0]) || "M";
+      const existingIndex = cart.findIndex((item) => item.id === productId && item.size === size);
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: Number(product.price),
+          image: product.image,
+          size,
+          qty: 1,
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+      showToast(`"${product.name}" (Tam. ${size}) adicionado à sacola!`, "success");
+    };
+
+    window.changeCartQty = (index, delta) => {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      updateCartUI();
+    };
+
+    window.removeCartItem = (index) => {
+      cart.splice(index, 1);
+      saveCart();
+      updateCartUI();
+    };
+
+    function saveCart() {
+      localStorage.setItem("madamoiselle_cart", JSON.stringify(cart));
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      document.getElementById("cart-badge").textContent = totalItems;
+      document.getElementById("drawer-items-subtitle").textContent = `${totalItems} ${totalItems === 1 ? "item selecionado" : "itens selecionados"}`;
+
+      const listContainer = document.getElementById("cart-items-list");
+      const formContainer = document.getElementById("checkout-form-container");
+      const footerContainer = document.getElementById("cart-footer");
+
+      if (cart.length === 0) {
+        listContainer.innerHTML = `
+          <div class="py-12 text-center">
+            <div class="w-16 h-16 rounded-full bg-blush-100 text-blush-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <h4 class="font-serif text-lg font-semibold text-obsidian">Sua sacola está vazia</h4>
+            <p class="text-xs text-neutral-500 mt-1">Escolha suas peças favoritas no catálogo para continuar.</p>
+          </div>
+        `;
+        formContainer.classList.add("hidden");
+        footerContainer.classList.add("hidden");
+        return;
+      }
+
+      formContainer.classList.remove("hidden");
+      footerContainer.classList.remove("hidden");
+
+      document.getElementById("cart-total-price").textContent = totalPrice.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+
+      listContainer.innerHTML = cart
+        .map(
+          (item, idx) => `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-blush-200 shadow-2xs">
+            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/100x120/0A0A0A/F4A4B8?text=Peça'" class="w-16 h-20 rounded-xl object-cover shrink-0 bg-blush-50" />
+            <div class="flex-1 min-w-0">
+              <h5 class="font-serif text-sm font-semibold text-obsidian truncate">${item.name}</h5>
+              <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded-md bg-blush-100 text-obsidian mt-0.5">Tam: ${item.size}</span>
+              <p class="text-xs font-bold text-blush-500 mt-1">
+                ${(item.price * item.qty).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}
+              </p>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+              <button onclick="removeCartItem(${idx})" class="text-neutral-400 hover:text-red-500 text-xs cursor-pointer" title="Remover">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+              <div class="flex items-center gap-1.5 bg-blush-50 rounded-full px-2 py-1 border border-blush-200">
+                <button onclick="changeCartQty(${idx}, -1)" class="w-5 h-5 rounded-full bg-white text-obsidian text-xs font-bold flex items-center justify-center hover:bg-obsidian hover:text-white transition cursor-pointer">-</button>
+                <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+                <button onclick="changeCartQty(${idx}, 1)" class="w-5 h-5 rounded-full bg-white text-obsidian text-xs font-bold flex items-center justify-center hover:bg-obsidian hover:text-white transition cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.toggleCartDrawer = (open) => {
+      const overlay = document.getElementById("cart-drawer-overlay");
+      const drawer = document.getElementById("cart-drawer");
+      if (open) {
+        updateCartUI();
+        overlay.classList.remove("hidden");
+        setTimeout(() => drawer.classList.remove("translate-x-full"), 10);
+      } else {
+        drawer.classList.add("translate-x-full");
+        setTimeout(() => overlay.classList.add("hidden"), 280);
+      }
+    };
+
+    // Finaliza a compra formatando a mensagem completa para o WhatsApp da loja
+    window.finalizeWhatsAppOrder = () => {
+      if (cart.length === 0) {
+        showToast("Sua sacola está vazia!", "error");
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim();
+      const address = document.getElementById("customer-address").value.trim();
+      const payment = document.getElementById("customer-payment").value;
+      const notes = document.getElementById("customer-notes").value.trim();
+
+      if (!name) {
+        showToast("Por favor, informe seu nome completo.", "error");
+        document.getElementById("customer-name").focus();
+        return;
+      }
+
+      if (!address) {
+        showToast("Por favor, informe seu endereço completo para entrega.", "error");
+        document.getElementById("customer-address").focus();
+        return;
+      }
+
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const formattedTotal = totalPrice.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+
+      const itemsLines = cart
+        .map((item, i) => {
+          const subtotal = (item.price * item.qty).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          });
+          return `${i + 1}. *${item.name}* (Tam: ${item.size}) — ${item.qty}x = ${subtotal}`;
+        })
+        .join("\n");
+
+      let message = `🖤 *NOVO PEDIDO - MADAMOISELLE LINGERIE* 🩷\n\n`;
+      message += `👤 *Cliente:* ${name}\n`;
+      message += `📍 *Endereço:* ${address}\n`;
+      message += `💳 *Forma de Pagamento:* ${payment}\n`;
+      if (notes) {
+        message += `📝 *Observações:* ${notes}\n`;
+      }
+      message += `\n🛍️ *PEÇAS ESCOLHIDAS:*\n${itemsLines}\n\n`;
+      message += `💰 *VALOR TOTAL A PAGAR: ${formattedTotal}*\n\n`;
+      message += `Aguardo a confirmação do pedido! ✨`;
+
+      const cleanPhone = (storeSettings.whatsapp || "5537999999999").replace(/\D/g, "");
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      showToast("Redirecionando para o WhatsApp da loja...", "success");
+    };
+
+    // ================= FUNÇÕES DO MODO EDIÇÃO (FIREBASE) =================
+
+    window.openProductModal = (productId = null) => {
+      const modal = document.getElementById("product-modal");
+      const title = document.getElementById("product-modal-title");
+
+      if (productId) {
+        const prod = productsList.find((p) => p.id === productId);
+        if (!prod) return;
+        title.textContent = "Editar Peça";
+        document.getElementById("edit-product-id").value = prod.id;
+        document.getElementById("edit-product-name").value = prod.name;
+        document.getElementById("edit-product-price").value = prod.price;
+        document.getElementById("edit-product-category").value = prod.category;
+        document.getElementById("edit-product-sizes").value = (prod.sizes || ["P", "M", "G"]).join(", ");
+        document.getElementById("edit-product-image").value = prod.image;
+        document.getElementById("edit-product-desc").value = prod.description || "";
+      } else {
+        title.textContent = "Adicionar Nova Peça";
+        document.getElementById("edit-product-id").value = "";
+        document.getElementById("edit-product-name").value = "";
+        document.getElementById("edit-product-price").value = "";
+        document.getElementById("edit-product-category").value = "Conjuntos";
+        document.getElementById("edit-product-sizes").value = "P, M, G, GG";
+        document.getElementById("edit-product-image").value = "";
+        document.getElementById("edit-product-desc").value = "";
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeProductModal = () => {
+      const modal = document.getElementById("product-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.saveProductForm = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("edit-product-id").value;
+      const name = document.getElementById("edit-product-name").value.trim();
+      const price = parseFloat(document.getElementById("edit-product-price").value);
+      const category = document.getElementById("edit-product-category").value;
+      const sizesRaw = document.getElementById("edit-product-sizes").value;
+      const image = document.getElementById("edit-product-image").value.trim();
+      const description = document.getElementById("edit-product-desc").value.trim();
+
+      const sizes = sizesRaw
+        .split(",")
+        .map((s) => s.trim().toUpperCase())
+        .filter(Boolean);
+
+      const payload = {
+        name,
+        price,
+        category,
+        sizes: sizes.length ? sizes : ["P", "M", "G"],
+        image,
+        description,
+      };
+
+      try {
+        if (id) {
+          await update(ref(db, `madamoiselle_lingerie/products/${id}`), payload);
+          showToast("Peça atualizada para todos em tempo real!", "success");
+        } else {
+          const newProdRef = push(productsRef);
+          await set(newProdRef, payload);
+          showToast("Nova peça publicada na loja!", "success");
+        }
+        closeProductModal();
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao salvar no Firebase. Verifique sua conexão.", "error");
+      }
+    };
+
+    // Exclusão de produto
+    let productIdToDelete = null;
+    window.promptDeleteProduct = (productId) => {
+      productIdToDelete = productId;
+      const modal = document.getElementById("delete-confirm-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeDeleteModal = () => {
+      productIdToDelete = null;
+      const modal = document.getElementById("delete-confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    document.getElementById("confirm-delete-btn").addEventListener("click", async () => {
+      if (!productIdToDelete) return;
+      try {
+        await remove(ref(db, `madamoiselle_lingerie/products/${productIdToDelete}`));
+        showToast("Peça removida da loja!", "success");
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao excluir peça.", "error");
+      } finally {
+        closeDeleteModal();
+      }
+    });
+
+    // Configurações Gerais da Loja
+    window.openStoreSettingsModal = () => {
+      document.getElementById("setting-whatsapp").value = storeSettings.whatsapp || "";
+      document.getElementById("setting-announcement").value = storeSettings.announcement || "";
+      document.getElementById("setting-hero-title").value = storeSettings.heroTitle || "";
+      document.getElementById("setting-hero-subtitle").value = storeSettings.heroSubtitle || "";
+      document.getElementById("setting-hero-image").value = storeSettings.heroImage || "";
+
+      const modal = document.getElementById("settings-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeStoreSettingsModal = () => {
+      const modal = document.getElementById("settings-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.saveStoreSettingsForm = async (e) => {
+      e.preventDefault();
+      const updatedSettings = {
+        whatsapp: document.getElementById("setting-whatsapp").value.trim(),
+        announcement: document.getElementById("setting-announcement").value.trim(),
+        heroTitle: document.getElementById("setting-hero-title").value.trim(),
+        heroSubtitle: document.getElementById("setting-hero-subtitle").value.trim(),
+        heroImage: document.getElementById("setting-hero-image").value.trim(),
+      };
+
+      try {
+        await update(settingsRef, updatedSettings);
+        showToast("Configurações salvas e aplicadas para todos!", "success");
+        closeStoreSettingsModal();
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao salvar configurações.", "error");
+      }
+    };
+
+    // Sistema de notificações visuais (Toast)
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+
+      const styles =
+        type === "success"
+          ? "bg-obsidian text-blush-200 border-blush-400"
+          : type === "error"
+          ? "bg-red-950 text-red-200 border-red-500"
+          : "bg-obsidian text-white border-neutral-700";
+
+      const icon =
+        type === "success"
+          ? "fa-circle-check text-blush-400"
+          : type === "error"
+          ? "fa-circle-exclamation text-red-400"
+          : "fa-circle-info text-blush-300";
+
+      toast.className = `toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-xl text-xs font-medium ${styles}`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    // Inicializa contador da sacola ao carregar
+    updateCartUI();
+  </script>
+</body>
+</html>
